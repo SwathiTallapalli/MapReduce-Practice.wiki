@@ -43,7 +43,7 @@ MapReduce component is again divided into two sub-components:
 **Task Tracker**
 1. Executes the task assigned by Job tracker and sends the status of those tasks back to job tracker.
 
- **Hadoop 1.x Architecture Description**
+# Hadoop 1.x Architecture Description
 
 1. Clients (one or more) submit their work to Hadoop System.
 2. When Hadoop System receives a Client Request, first it is received by a Master Node.
@@ -52,7 +52,7 @@ MapReduce component is again divided into two sub-components:
 5. Once all Task Trackers finished their job, Job Tracker takes those results and combines them into final result.
 6. Finally Hadoop System will send that final result to the Client.
 
-** Limitations of Hadoop 1.x architecture:**
+# Limitations of Hadoop 1.x architecture:
 
 Hadoop 1.x has the following limitations:
 1. It is only suitable for Batch Processing of Huge amount of Data, which is already in Hadoop System.
@@ -65,7 +65,7 @@ Hadoop 1.x has the following limitations:
 8. It follows Slots concept in HDFS to allocate Resources (Memory, RAM, CPU). It has static Map and Reduce Slots. That means once it assigns resources to Map/Reduce jobs, it cannot re-use them even though some slots are idle.
 For Example:- Suppose, 10 Map and 10 Reduce Jobs are running with 10 + 10 Slots to perform a computation. All Map Jobs are doing their tasks but all Reduce jobs are idle. We cannot use these Idle jobs for other purpose.
 
-**Hadoop2.x Architecture:**
+# Hadoop2.x Architecture:
 
 Addressing the limitations of the hadoop1.x, hadoop2.x is designed in a generic way so as to accommodate more than just Hadoop Mapreduce (MR V1) so that the hadoop cluster can also be used for spark, kafka, storm, and other distributed frameworks. Hadoop2.x is also referred to as as YARN – Yet Another Resource Negotiator OR MapReduce V2.
 *Drawing parallel between Hadoop1.x and Hadoop2.x
@@ -93,7 +93,7 @@ security tokens (if any)
 _Container_ (one/many per node): This is the lowest level slave node component used to process the data.
 Hadoop 2.x/YARN/MR V2 Architecture
 
-**Application Flow**
+### Application Flow
 
 1: Client submits job to the cluster which is received by the Resource Manager
 2: Resource Manager (RM) launches the Application Master in one of the available containers 
@@ -103,3 +103,42 @@ Hadoop 2.x/YARN/MR V2 Architecture
 6: Containers while running the job report back to the AM
 7: While all this process is going on Client has direct communication with AM to get the status of the job
 8: Once the job is complete, AM unregisters itself from the RM and thus making the container available for other jobs
+
+# Differences between Hadoop1.x and Hadoop2.x
+
+Sl No
+Hadoop1                                                                Hadoop2
+1
+Supports MapReduce (MR) processing model only. Does not support non-MR tools
+Allows to work in MR as well as other distributed computing models like Spark, Hama, Giraph, Message Passing Interface) MPI & HBase coprocessors.
+2
+MR does both processing and cluster-resource management.
+YARN (Yet Another Resource Negotiator) does cluster resource management and processing is done using different processing models.
+3
+Has limited scaling of nodes. Limited to 4000 nodes per cluster
+Has better scalability. Scalable up to 10000 nodes per cluster
+4
+Works on concepts of slots – slots can run either a Map task or a Reduce task only.
+Works on concepts of containers. Using containers can run generic tasks.
+5
+A single Namenode to manage the entire namespace.
+Multiple Namenode servers manage multiple namespaces.
+6
+Has Single-Point-of-Failure (SPOF) – because of single Namenode- and in the case of Namenode failure, needs manual intervention to overcome.
+Has to feature to overcome SPOF with a standby Namenode and in the case of Namenode failure, it is configured for automatic recovery.
+7
+MR API is compatible with Hadoop1x. A program written in Hadoop1 executes in Hadoop1x without any additional files.
+MR API requires additional files for a program written in Hadoop1x to execute in Hadoop2x.
+8
+Has a limitation to serve as a platform for event processing, streaming and real-time operations.
+Can serve as a platform for a wide variety of data analytics-possible to run event processing, streaming and real-time operations.
+9
+A Namenode failure affects the stack.
+The Hadoop stack – Hive, Pig, HBase etc. are all equipped to handle Namenode failure.
+10
+Does not support Microsoft Windows
+Added support for Microsoft windows
+Detail Description:
+
+Now, let us see the above details on how Hadoop1 and Hadoop2 are different in brief.
+
