@@ -1,4 +1,4 @@
-**HDFS: Hadoop distributed file system**
+# HDFS: Hadoop distributed file system
 
 HDFS is designed forstoring very large data files, running on clusters of commodity hardware, default block size is 64MB in Hadoop1 and 128MB in Hadoop2, default replication factor is 3.
 
@@ -16,15 +16,15 @@ There are total 5 components in Hadoop 1.x architecture
 Name Node, Data Node and Secondary Name Node are called as Storage components in Hadoop, whereas Job Tracker and Task Tracker are called as Processing components in Hadoop.
 ![](https://www.google.com/search?q=Hadoop1+architecture&source=lnms&tbm=isch&sa=X&ved=0ahUKEwjtkb3F3szUAhXj34MKHRxQAw4Q_AUIDCgD&biw=1427&bih=651#imgrc=1E-bJ5Npf26ibM:)
 
-# Name Node:
+**Name Node:**
 * Decides how to store physical location of every file blocks in cluster.
 * Manages meta data of the files stored in data nodes.
 * Stores meta data in FSImage, EditLogs file in regular intervals.
 
-#Data Node  
+**Data Node**  
 * Stores the files in blocks.
 
-# Secondary Name node
+**Secondary Name node**
 * Acts as a backup for Name node.
 * It stores the meta data information from Name node at regular interval as per checkpoint mechanism.
 * When Name node goes down,Secondary Name node comes into picture and act as a temporary Name node, till Name node becomes active again. 
@@ -33,16 +33,17 @@ Name Node, Data Node and Secondary Name Node are called as Storage components in
 MapReduce is a Distributed Data Processing or Batch Processing Programming Model. Like HDFS, MapReduce component also uses Commodity Hardware to process “High Volume of Variety of Data at High Velocity Rate” in a reliable and fault-tolerant manner.
 
 MapReduce component is again divided into two sub-components:
-* Job Tracker
+
+**Job Tracker**
 1. Job Tracker resides in the same node as of Name Node.
 2. It's job is to assign the task to the Task trackers
 3. Schedules the MR jobs for Task trackers.
 4. In case of Job failure, Job tracker decides about the rescheduling of the task on some other nodes.
 
-* Task Tracker
+**Task Tracker**
 1. Executes the task assigned by Job tracker and sends the status of those tasks back to job tracker.
 
-**Hadoop 1.x Architecture Description**
+ **Hadoop 1.x Architecture Description**
 
 1. Clients (one or more) submit their work to Hadoop System.
 2. When Hadoop System receives a Client Request, first it is received by a Master Node.
@@ -51,7 +52,7 @@ MapReduce component is again divided into two sub-components:
 5. Once all Task Trackers finished their job, Job Tracker takes those results and combines them into final result.
 6. Finally Hadoop System will send that final result to the Client.
 
-# Limitations of Hadoop 1.x architecture:
+** Limitations of Hadoop 1.x architecture:**
 
 Hadoop 1.x has the following limitations:
 1. It is only suitable for Batch Processing of Huge amount of Data, which is already in Hadoop System.
@@ -64,7 +65,7 @@ Hadoop 1.x has the following limitations:
 8. It follows Slots concept in HDFS to allocate Resources (Memory, RAM, CPU). It has static Map and Reduce Slots. That means once it assigns resources to Map/Reduce jobs, it cannot re-use them even though some slots are idle.
 For Example:- Suppose, 10 Map and 10 Reduce Jobs are running with 10 + 10 Slots to perform a computation. All Map Jobs are doing their tasks but all Reduce jobs are idle. We cannot use these Idle jobs for other purpose.
 
-* # Hadoop 2 Architecture:
+**Hadoop2.x Architecture:**
 
 Addressing the limitations of the hadoop1.x, hadoop2.x is designed in a generic way so as to accommodate more than just Hadoop Mapreduce (MR V1) so that the hadoop cluster can also be used for spark, kafka, storm, and other distributed frameworks. Hadoop2.x is also referred to as as YARN – Yet Another Resource Negotiator OR MapReduce V2.
 *Drawing parallel between Hadoop1.x and Hadoop2.x
@@ -92,12 +93,13 @@ security tokens (if any)
 _Container_ (one/many per node): This is the lowest level slave node component used to process the data.
 Hadoop 2.x/YARN/MR V2 Architecture
 
-Application Flow
-#1: Client submits job to the cluster which is received by the Resource Manager
-#2: Resource Manager (RM) launches the Application Master in one of the available containers 
-#3: On Application Master (AM), it registers itself with RM and then requests for the resources to run the job on cluster
-#4: RM responds to AM with  containers 
-#5: AM then asks Node Managers (NM) to launch the containers
-#6: Containers while running the job report back to the AM
-#7: While all this process is going on Client has direct communication with AM to get the status of the job
-##: Once the job is complete, AM unregisters itself from the RM and thus making the container available for other jobs
+**Application Flow**
+
+1: Client submits job to the cluster which is received by the Resource Manager
+2: Resource Manager (RM) launches the Application Master in one of the available containers 
+3: On Application Master (AM), it registers itself with RM and then requests for the resources to run the job on cluster
+4: RM responds to AM with  containers 
+5: AM then asks Node Managers (NM) to launch the containers
+6: Containers while running the job report back to the AM
+7: While all this process is going on Client has direct communication with AM to get the status of the job
+8: Once the job is complete, AM unregisters itself from the RM and thus making the container available for other jobs
