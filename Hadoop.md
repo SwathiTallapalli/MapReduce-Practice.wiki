@@ -94,51 +94,41 @@ _Container_ (one/many per node): This is the lowest level slave node component u
 Hadoop 2.x/YARN/MR V2 Architecture
 
 ### Application Flow
-
-1: Client submits job to the cluster which is received by the Resource Manager
-2: Resource Manager (RM) launches the Application Master in one of the available containers 
-3: On Application Master (AM), it registers itself with RM and then requests for the resources to run the job on cluster
-4: RM responds to AM with  containers 
-5: AM then asks Node Managers (NM) to launch the containers
-6: Containers while running the job report back to the AM
-7: While all this process is going on Client has direct communication with AM to get the status of the job
-8: Once the job is complete, AM unregisters itself from the RM and thus making the container available for other jobs
+1. Client submits job to the cluster which is received by the Resource Manager
+2. Resource Manager (RM) launches the Application Master in one of the available containers 
+3. On Application Master (AM), it registers itself with RM and then requests for the resources to run the job on cluster
+4. RM responds to AM with  containers 
+5. AM then asks Node Managers (NM) to launch the containers
+6. Containers while running the job report back to the AM
+7. While all this process is going on Client has direct communication with AM to get the status of the job
+8. Once the job is complete, AM unregisters itself from the RM and thus making the container available for other jobs
 
 # Differences between Hadoop1.x and Hadoop2.x
 
-Sl No
-Hadoop1                                                                Hadoop2
-1
-Supports MapReduce (MR) processing model only. Does not support non-MR tools
-Allows to work in MR as well as other distributed computing models like Spark, Hama, Giraph, Message Passing Interface) MPI & HBase coprocessors.
-2
-MR does both processing and cluster-resource management.
-YARN (Yet Another Resource Negotiator) does cluster resource management and processing is done using different processing models.
-3
-Has limited scaling of nodes. Limited to 4000 nodes per cluster
-Has better scalability. Scalable up to 10000 nodes per cluster
-4
-Works on concepts of slots – slots can run either a Map task or a Reduce task only.
-Works on concepts of containers. Using containers can run generic tasks.
-5
-A single Namenode to manage the entire namespace.
-Multiple Namenode servers manage multiple namespaces.
-6
-Has Single-Point-of-Failure (SPOF) – because of single Namenode- and in the case of Namenode failure, needs manual intervention to overcome.
-Has to feature to overcome SPOF with a standby Namenode and in the case of Namenode failure, it is configured for automatic recovery.
-7
-MR API is compatible with Hadoop1x. A program written in Hadoop1 executes in Hadoop1x without any additional files.
-MR API requires additional files for a program written in Hadoop1x to execute in Hadoop2x.
-8
-Has a limitation to serve as a platform for event processing, streaming and real-time operations.
-Can serve as a platform for a wide variety of data analytics-possible to run event processing, streaming and real-time operations.
-9
-A Namenode failure affects the stack.
-The Hadoop stack – Hive, Pig, HBase etc. are all equipped to handle Namenode failure.
-10
-Does not support Microsoft Windows
-Added support for Microsoft windows
-Detail Description:
 
-Now, let us see the above details on how Hadoop1 and Hadoop2 are different in brief.
+Hadoop1                                                                Hadoop2
+
+1. Supports MapReduce (MR) processing model only. Does not support non-MR tools
+ Allows to work in MR as well as other distributed computing models like Spark, Hama, Giraph, Message Passing Interface) MPI & HBase coprocessors.
+2. MR does both processing and cluster-resource management.
+ YARN (Yet Another Resource Negotiator) does cluster resource management and processing is done using different processing models.
+3. Has limited scaling of nodes. Limited to 4000 nodes per cluster
+ Has better scalability. Scalable up to 10000 nodes per cluster
+4. Works on concepts of slots – slots can run either a Map task or a Reduce task only.
+ Works on concepts of containers. Using containers can run generic tasks.
+5. A single Namenode to manage the entire namespace.
+ Multiple Namenode servers manage multiple namespaces.
+6. Has Single-Point-of-Failure (SPOF) – because of single Namenode- and in the case of Namenode failure, needs manual intervention to overcome.
+ Has to feature to overcome SPOF with a standby Namenode and in the case of Namenode failure, it is configured for automatic recovery.
+7. MR API is compatible with Hadoop1x. A program written in Hadoop1 executes in Hadoop1x without any additional files.
+ MR API requires additional files for a program written in Hadoop1x to execute in Hadoop2x.
+8. Has a limitation to serve as a platform for event processing, streaming and real-time operations.
+ Can serve as a platform for a wide variety of data analytics-possible to run event processing, streaming and real-time operations.
+9. A Namenode failure affects the stack.
+   The Hadoop stack – Hive, Pig, HBase etc. are all equipped to handle Namenode failure.
+10. Does not support Microsoft Windows
+    Added support for Microsoft windows
+
+
+
 
